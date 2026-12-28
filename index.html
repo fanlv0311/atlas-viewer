@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人物动态与造型参考素材图集</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #e9ecef; color: #222;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif; }
+  #bar { position: sticky; top: 0; z-index: 99; display: flex; align-items: center; gap: 10px;
+    height: 46px; padding: 0 14px; background: rgba(32,38,50,.94); color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  #bar .t { font-size: 15px; font-weight: 700; letter-spacing: .5px; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; }
+  #bar .sp { flex: 1; }
+  #bar .cnt { font-size: 13px; opacity: .9; white-space: nowrap; }
+  #bar input { width: 58px; height: 26px; border-radius: 6px; border: none; padding: 0 6px;
+    font-size: 13px; text-align: center; }
+  #bar button { height: 26px; padding: 0 10px; border: none; border-radius: 6px; cursor: pointer;
+    background: #4a90e2; color: #fff; font-size: 13px; }
+  main { padding: 14px 8px 30px; }
+  .page { margin: 0 auto 14px; max-width: 980px; background: #fff; border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.12); overflow: hidden; }
+  .page img { display: block; width: 100%; height: auto; }
+  .page figcaption { padding: 6px 10px; text-align: center; font-size: 12px; color: #666;
+    background: #fafafa; border-top: 1px solid #eee; }
+  @media (max-width: 640px) {
+    #bar { height: 42px; padding: 0 8px; gap: 6px; }
+    #bar .t { display: none; }
+    main { padding: 8px 4px 20px; }
+    .page { margin-bottom: 8px; }
+  }
+</style>
+</head>
+<body>
+<div id="bar">
+  <span class="t">人物动态与造型参考素材图集</span>
+  <span class="sp"></span>
+  <span class="cnt" id="cnt">第 1 / 254 页</span>
+  <input id="jump" type="number" min="1" max="254" placeholder="页码">
+  <button id="go">跳转</button>
+  <button id="top">顶部</button>
+</div>
+<main>
+<script src="pages-01.js"></script>
+<script src="pages-02.js"></script>
+<script src="pages-03.js"></script>
+<script src="pages-04.js"></script>
+<script src="pages-05.js"></script>
+<script src="pages-06.js"></script>
+<script src="pages-07.js"></script>
+<script src="pages-08.js"></script>
+</main>
+<script>
+(function () {
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var cnt = document.getElementById('cnt');
+  var jump = document.getElementById('jump');
+  var go = document.getElementById('go');
+  var topBtn = document.getElementById('top');
+  var cur = 1;
+  function update() {
+    var mid = window.innerHeight / 2, best = 1, bestD = 1e9;
+    for (var i = 0; i < pages.length; i++) {
+      var r = pages[i].getBoundingClientRect();
+      var d = Math.abs((r.top + r.bottom) / 2 - mid);
+      if (d < bestD) { bestD = d; best = i + 1; }
+    }
+    if (best !== cur) { cur = best; cnt.textContent = '第 ' + cur + ' / ' + pages.length + ' 页'; }
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { update(); ticking = false; }); }
+  }, { passive: true });
+  go.addEventListener('click', function () {
+    var v = parseInt(jump.value, 10);
+    if (!isNaN(v) && v >= 1 && v <= pages.length) {
+      var el = document.getElementById('p' + v);
+      if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+  });
+  jump.addEventListener('keydown', function (e) { if (e.key === 'Enter') go.click(); });
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'auto' }); });
+  window.addEventListener('load', update);
+  update();
+})();
+</script>
+</body>
+</html>
